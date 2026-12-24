@@ -33,7 +33,7 @@ describe('runAgent', () => {
     expect(citations[0]).toMatchObject({ id: 'C1', section: 'Warranty', quoteVerified: true })
     expect(trace).toMatchObject({ steps: 1, stopReason: 'model_finished', usage: { totalTokens: 45 } })
     expect(trace.toolCalls).toMatchObject([{ tool: 'search_documents', initiator: 'model', ok: true }])
-    expect(trace.citationAudit).toEqual({ emitted: 1, valid: 1, issues: [], repaired: false })
+    expect(trace.citationAudit).toEqual({ emitted: 1, valid: 1, issues: [], repaired: false, withheld: false })
     expect(trace.chunks.find((c) => c.citationId === 'C1')).toMatchObject({ cited: true, inContext: true })
     // The planner sees the tool result as a reply to its own call.
     expect(llm.requests[1]!.messages.at(-1)).toMatchObject({ role: 'tool', toolCallId: 'call' })
@@ -69,11 +69,21 @@ describe('runAgent', () => {
     expect(llm.requests.at(-1)!.messages.at(-1)!.content).toContain('does not appear word for word')
   })
 
+  it('keeps a draft with verified citations over a repair that has none', async () => {
+    const mixed = reply({ answer: '24 months [C1], extendable [C9].' })
+    const worse = reply({ citations: [{ id: 'C1', quote: 'made up' }] })
+    const { answer, abstained, trace } = await run(new ScriptedLlm([search('pump warranty'), DONE, mixed, worse]))
+    expect(abstained).toBe(false)
+    expect(answer).toBe('24 months [C1], extendable.')
+    expect(trace.citationAudit).toMatchObject({ emitted: 2, valid: 1, repaired: false })
+  })
+
   it('withholds an answer whose citations never verify', async () => {
     const invented = reply({ answer: 'Forever [C9].', citations: [{ id: 'C9', quote: 'forever' }] })
     const result = await run(new ScriptedLlm([search('pump warranty'), DONE, invented, invented]))
     expect(result).toMatchObject({ abstained: true, citations: [], confidence: 0 })
     expect(result.answer).not.toContain('Forever')
+    expect(result.trace.citationAudit.withheld).toBe(true)
   })
 
   it('rewrites only follow-ups, and searches with the rewritten query', async () => {

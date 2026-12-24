@@ -33,6 +33,7 @@ export function renderReport(config: RunConfig, summary: Summary, retrievalOnly:
       ['Citation validity, after guardrail', percent(summary.citationValidityFinal), 'deterministic'],
       ['Abstention accuracy (unanswerable)', percent(summary.abstentionAccuracy), 'deterministic'],
       ['False abstentions (answerable)', percent(summary.falseAbstentionRate), 'deterministic, lower is better'],
+      ['Refusals forced by the citation guardrail', `${summary.abstentionsForcedByGuardrail} of ${summary.cases}`, 'the model answered, the server withheld it'],
       ['Faithfulness', score(summary.faithfulness), 'LLM judge, 0–1'],
       ['Answer correctness', score(summary.answerCorrectness), 'LLM judge, 0–1'],
       ['Questions where the model chose to search', percent(summary.modelInitiatedSearchRate), 'deterministic'],

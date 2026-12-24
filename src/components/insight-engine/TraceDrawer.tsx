@@ -150,6 +150,7 @@ function TraceDrawer({ trace, reasoningSummary, onOpenSource }: TraceDrawerProps
                 ? 'The first draft cited nothing.'
                 : `${audit.valid} of ${audit.emitted} citations in the first draft were valid.`}
               {audit.repaired && ' The model then corrected them.'}
+              {audit.withheld && ' The answer was withheld because no citation could be verified.'}
             </p>
             {audit.issues.length > 0 && (
               <ul className="mt-1 list-disc pl-4">

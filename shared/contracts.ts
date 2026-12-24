@@ -120,11 +120,13 @@ export interface RetrievedChunkTrace {
 }
 
 export interface CitationAudit {
-  /** Distinct citation IDs the model emitted on its first attempt, before any guardrail ran. */
+  /** Distinct citation IDs in the text of the model's first draft, before any guardrail ran. */
   emitted: number
   /** Of those, how many exist in the context and carry a quote found in the source. */
   valid: number
   repaired: boolean
+  /** The model gave an answer, but the server withheld it because no citation could be verified. */
+  withheld: boolean
   /** Problems found on the first attempt. */
   issues: string[]
 }

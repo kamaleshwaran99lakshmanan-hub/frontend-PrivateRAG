@@ -86,6 +86,10 @@ describe('citations', () => {
   ])('flags %s', (_, overrides, message) => {
     expect(check(overrides).issues.join()).toContain(message)
   })
+  it('ignores listed sources the answer never cites', () => {
+    const citations = [...answer.citations, { id: 'C2', quote: 'unused' }]
+    expect(check({ citations })).toMatchObject({ emitted: ['C1'], valid: ['C1'], issues: [] })
+  })
   it('parses grouped markers and removes unknown ones', () => {
     expect(inlineCitationIds('a [C1, C2] b [c3]')).toEqual(['C1', 'C2', 'C3'])
     expect(stripUnknownCitations('a [C1, C9]. b [C9].', ['C1'])).toBe('a [C1]. b.')

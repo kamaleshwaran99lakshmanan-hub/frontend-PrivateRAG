@@ -209,6 +209,7 @@ class AgentRun {
       valid: check.valid.length,
       issues: check.issues,
       repaired: false,
+      withheld: false,
     }
 
     if (check.issues.length > 0) {
@@ -218,7 +219,9 @@ class AgentRun {
         ...answerRepairPrompt.build({ issues: check.issues, allowedIds: context.citationIds }),
       ])
       const recheck = checkCitations(repaired, this.tools.registry, context.citationIds)
-      if (recheck.issues.length < check.issues.length) {
+      // Never trade verified citations for fewer complaints, unless the model now declines to answer.
+      const keepsEvidence = repaired.abstained || recheck.valid.length >= check.valid.length
+      if (recheck.issues.length < check.issues.length && keepsEvidence) {
         answer = repaired
         check = recheck
         audit.repaired = true
@@ -228,6 +231,7 @@ class AgentRun {
     // Final guardrail: an answer without a single verified quote is not shown as fact.
     if (!answer.abstained && check.valid.length === 0) {
       answer = withheldAnswer(answer)
+      audit.withheld = true
       check = checkCitations(answer, this.tools.registry, context.citationIds)
     }
     const citations = check.citations

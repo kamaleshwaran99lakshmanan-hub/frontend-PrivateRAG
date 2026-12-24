@@ -45,7 +45,7 @@ export interface CaseResult {
   confidence?: number
   /** Recall of labelled evidence in the context the model actually saw. */
   contextRecall?: number | null
-  citationAudit?: { emitted: number; valid: number; repaired: boolean; issues: string[] }
+  citationAudit?: { emitted: number; valid: number; repaired: boolean; withheld: boolean; issues: string[] }
   finalCitations?: { total: number; verified: number }
   toolCalls?: { tool: string; initiator: string; ok: boolean }[]
   judgement?: { faithfulness: number; correctness: number; rationale: string } | { error: string }
@@ -84,6 +84,8 @@ export function summarize(results: CaseResult[]) {
       sum(ran.map((r) => r.finalCitations!.total)),
     ),
     abstentionAccuracy: ratio(traps.filter((r) => r.abstained === true).length, traps.length),
+    // Refusals the model did not choose itself: its answer was withheld for lack of a verifiable citation.
+    abstentionsForcedByGuardrail: ran.filter((r) => r.citationAudit!.withheld).length,
     falseAbstentionRate: ratio(answerable.filter((r) => r.abstained === true).length, answerable.length),
     faithfulness: mean(ran.flatMap((r) => graded(r)?.faithfulness ?? [])),
     // Refusing or crashing on an answerable question scores 0. A judge failure is excluded and counted below.

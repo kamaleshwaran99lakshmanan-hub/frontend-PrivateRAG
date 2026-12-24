@@ -1,4 +1,4 @@
-/** Folds differences that don't change what a quote says: case, whitespace, typography and Markdown emphasis. */
+/** Folds differences that don't change what a quote says: case, whitespace, typography and Markdown markup. */
 export function normalizeQuote(text: string): string {
   return text
     .normalize('NFKC')
@@ -6,6 +6,7 @@ export function normalizeQuote(text: string): string {
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/[*`]/g, '')
+    .replace(/\|/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()

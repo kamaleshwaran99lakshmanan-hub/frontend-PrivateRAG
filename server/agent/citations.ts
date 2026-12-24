@@ -14,6 +14,7 @@ const normalizeInline = (answer: string) =>
   answer.replace(INLINE, (_, ids: string) => ids.toUpperCase().split(/\s*,\s*/).map((id) => `[${id}]`).join(''))
 
 export interface CitationCheck {
+  /** Distinct IDs cited in the answer text. */
   emitted: string[]
   valid: string[]
   issues: string[]
@@ -35,7 +36,6 @@ export function checkCitations(
     const key = id.trim().replace(/^\[|\]$/g, '').toUpperCase()
     quotes.set(key, [...(quotes.get(key) ?? []), quote])
   }
-  const emitted = [...new Set([...inline, ...quotes.keys()])]
   if (answer.abstained) return { emitted: [], valid: [], issues: [], citations: [] }
 
   const issues: string[] = []
@@ -43,21 +43,18 @@ export function checkCitations(
   const citations: Citation[] = []
   if (inline.length === 0) issues.push('The answer has no inline citations such as [C1].')
 
-  for (const id of emitted) {
+  // Entries in `citations` that the answer never uses are ignored: the reader never sees them.
+  for (const id of inline) {
     const source = contextIds.includes(id) ? registry.resolve(id) : null
     if (!source) {
       issues.push(`${id} is not one of the supplied sources.`)
-      continue
-    }
-    if (!inline.includes(id)) {
-      issues.push(`${id} is listed in "citations" but never cited in the answer.`)
       continue
     }
     const candidates = quotes.get(id) ?? []
     const verified = candidates.find((quote) => quoteExists(quote, source.chunk.text))
     if (verified !== undefined) valid.push(id)
     else if (candidates.length === 0) issues.push(`${id} is cited but has no quote in "citations".`)
-    else issues.push(`The quote for ${id} does not appear word for word in that source.`)
+    else issues.push(`The quote for ${id} ("${candidates[0]!.slice(0, 120)}") does not appear word for word in that source.`)
 
     const { chunkId, docId, filename, section, page, charRange } = source.chunk
     citations.push({
@@ -66,7 +63,7 @@ export function checkCitations(
       quoteVerified: verified !== undefined,
     })
   }
-  return { emitted, valid, issues, citations }
+  return { emitted: inline, valid, issues, citations }
 }
 
 /** Removes markers for sources that don't exist, so the UI never shows a dead citation. */

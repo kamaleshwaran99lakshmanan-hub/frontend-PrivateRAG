@@ -28,6 +28,9 @@ describe('quoteExists', () => {
     ['5%.', 'part of a larger number'],
     ['', 'an empty quote'],
   ])('rejects %j (%s)', (quote) => expect(quoteExists(quote, source)).toBe(false))
+  it('ignores table borders', () => {
+    expect(quoteExists('S1 Production data is lost 4 hours', '| S1 | Production data is lost | 4 hours |')).toBe(true)
+  })
   it('does not match the fraction of a decimal', () => {
     expect(quoteExists('5 hours', 'It lasts 0.5 hours.')).toBe(false)
   })
