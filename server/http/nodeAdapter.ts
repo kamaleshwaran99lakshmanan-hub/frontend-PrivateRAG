@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { MAX_UPLOAD_BYTES } from '../../shared/contracts.js'
+import { MAX_UPLOAD_BYTES } from '../../shared/constants.js'
 import { route } from './handlers.js'
 
 const MAX_BODY_BYTES = MAX_UPLOAD_BYTES + 64 * 1024

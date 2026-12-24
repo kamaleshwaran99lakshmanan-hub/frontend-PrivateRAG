@@ -167,6 +167,3 @@ export interface HealthResponse {
 export interface ApiError {
   error: { code: string; message: string }
 }
-
-export const WORKSPACE_HEADER = 'x-workspace-id'
-export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024

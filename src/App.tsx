@@ -11,6 +11,7 @@ function App() {
       <Route path="/" element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="chat" element={<InsightEnginePage />} />
         <Route path="document/:documentId" element={<InsightEnginePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

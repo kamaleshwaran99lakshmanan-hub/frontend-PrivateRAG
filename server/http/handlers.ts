@@ -5,8 +5,6 @@
 import { z } from 'zod'
 import {
   ChatRequestSchema,
-  MAX_UPLOAD_BYTES,
-  WORKSPACE_HEADER,
   type ApiError,
   type ChatResponse,
   type DocumentDetail,
@@ -14,6 +12,7 @@ import {
   type HealthResponse,
   type IngestResponse,
 } from '../../shared/contracts.js'
+import { MAX_UPLOAD_BYTES, WORKSPACE_HEADER } from '../../shared/constants.js'
 import { runAgent } from '../agent/agent.js'
 import { loadConfig } from '../config.js'
 import { AppError } from '../errors.js'
