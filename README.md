@@ -6,7 +6,7 @@ Agentic document QA that answers only from your files, checks every citation in 
 
 ## Quickstart
 
-Requires Node 20.12 or later.
+Requires Node 22.
 
 ```bash
 npm install
@@ -108,7 +108,7 @@ Gathering evidence and writing the answer are separate calls. This costs an extr
 
 Import the repository and set `OPENAI_API_KEY`. `vercel.json` covers the rest.
 
-- **Storage:** without a database, documents live in the function's memory and can disappear at any time. The UI warns about this and reloads the sample documents automatically if they are lost. For persistent uploads, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+- **Storage:** without a database, documents live in the memory of one function instance and can disappear at any time. The UI warns about this and reloads the sample documents if they are lost mid-chat. For a public demo or persistent uploads, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
 - **Cost:** a public demo spends your API credit. The built-in rate limit is per server instance, so also set a spending limit with your provider.
 - **GitHub Pages can't host this app** because it needs a server.
 

@@ -5,7 +5,7 @@ The [README](../README.md) covers the design decisions. This page is a map of th
 ## Layout
 
 ```
-api/                 Vercel functions: one-line re-exports of server/http/handlers.ts
+api/[route].ts       The single Vercel function; re-exports the router in server/http/handlers.ts
 server/
   config.ts          Environment variables → one validated, typed config
   llm/               provider.ts (factory), openai.ts, ollama.ts, localEmbedder.ts,
