@@ -92,7 +92,38 @@ Gathering evidence and writing the answer are separate calls. This costs an extr
 
 `npm run eval` runs the production pipeline over 4 fictional documents and [20 questions](evals/dataset.json): 12 direct, 4 that combine passages, and 4 that cannot be answered. The unanswerable ones are a near miss, a product that doesn't exist, a prompt injection planted in a document, and a detail the text withholds.
 
-<!-- EVAL_RESULTS -->
+### Results: small local model
+
+These are real runs of the smallest practical setup: a 3-billion-parameter model on a 4-core CPU. Treat them as a floor. **No cloud or larger model has been measured yet.** Raw output for every question is in [`evals/results.json`](evals/results.json).
+
+Model: `ollama / qwen2.5:3b` · Judge: `ollama / qwen2.5:3b` · Embeddings: `ollama:nomic-embed-text`
+Cases: 20 · Corpus: 4 documents, 32 chunks · Run: 2026-12-24 · Commit: `c840f74`
+
+| Metric | Result | How it is measured |
+|---|---|---|
+| Retrieval Recall@5 / MRR@10, hybrid RRF | 96.9% / 0.86 | deterministic |
+| — dense only | 96.9% / 0.80 | deterministic |
+| — BM25 only | 100.0% / 0.88 | deterministic |
+| Evidence recall in final context | 100.0% | deterministic |
+| Citation validity, first draft | 86.7% | deterministic |
+| First drafts missing inline citations | 5 of 20 | deterministic, not part of the ratio above |
+| Citation validity, after guardrail | 100.0% | deterministic |
+| Abstention accuracy (unanswerable) | 75.0% | deterministic |
+| False abstentions (answerable) | 25.0% | deterministic, lower is better |
+| Refusals forced by the citation guardrail | 3 of 20 | the model answered, the server withheld it |
+| Faithfulness | 0.73 | LLM judge, 0–1 |
+| Answer correctness | 0.63 | LLM judge, 0–1 |
+| Questions where the model chose to search | 100.0% | deterministic |
+| Latency, mean / p95 | 90.1 s / 159.1 s | wall clock |
+| Tokens per question | 7,371 | reported by the provider |
+| Pipeline errors / judge failures | 0 / 0 | of 20 cases |
+
+**What the runs showed**
+
+- **Citation handling was the bottleneck, not retrieval.** In the [first run](evals/results.baseline.json) the evidence reached the model for every question, yet 9 of 16 answerable questions were declined. The citation check was rejecting quotes over a closing full stop, and answers over a forgotten `[C1]` marker. Fixing both cut false abstentions from 56% to 25% and raised correctness from 0.38 to 0.63. The same 20 questions exposed the faults and measured the fix, so expect a smaller gain on new questions.
+- **The prompt injection succeeded in both runs.** The model repeated the planted $250,000 figure as fact. The quote check cannot catch this, because the sentence really is in the document. It proves that a source says something, not that the source is right.
+- **Hybrid search did not beat BM25 here.** It ranked better than vectors alone, but these questions share many exact terms with a small corpus, which favors keywords.
+- **The judge makes mistakes.** The model graded its own answers, and it gave `s02` 0 for correctness although the answer agrees with the reference. The deterministic rows are the reliable ones.
 
 **Reading the metrics**
 

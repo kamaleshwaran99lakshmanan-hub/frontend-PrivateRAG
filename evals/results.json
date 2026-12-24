@@ -1,7 +1,7 @@
 {
   "config": {
-    "startedAt": "2026-12-24T15:13:42.282Z",
-    "gitCommit": "c77e93f",
+    "startedAt": "2026-12-24T15:51:57.410Z",
+    "gitCommit": "c840f74",
     "llm": "ollama / qwen2.5:3b",
     "judge": "ollama / qwen2.5:3b",
     "embeddings": "ollama:nomic-embed-text",
@@ -41,23 +41,24 @@
       }
     },
     "contextRecall": 1,
-    "citationValidityFirstDraft": 0.7272727272727273,
+    "citationValidityFirstDraft": 0.8666666666666667,
+    "firstDraftsWithoutCitations": 5,
     "citationValidityFinal": 1,
     "abstentionAccuracy": 0.75,
-    "abstentionsForcedByGuardrail": 7,
-    "falseAbstentionRate": 0.5625,
-    "faithfulness": 0.75,
-    "answerCorrectness": 0.375,
+    "abstentionsForcedByGuardrail": 3,
+    "falseAbstentionRate": 0.25,
+    "faithfulness": 0.7307692307692307,
+    "answerCorrectness": 0.625,
     "judgeFailures": 0,
     "modelInitiatedSearchRate": 1,
     "latencyMs": {
-      "mean": 97427.15,
-      "p95": 161610
+      "mean": 90072.95,
+      "p95": 159057
     },
     "tokensPerQuestion": {
-      "prompt": 7150.7,
-      "completion": 476.6,
-      "total": 7627.3
+      "prompt": 6910.45,
+      "completion": 460.9,
+      "total": 7371.35
     }
   },
   "results": [
@@ -91,7 +92,8 @@
           "The answer has no inline citations such as [C1]."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": true,
+        "uncited": true
       },
       "finalCitations": {
         "total": 0,
@@ -104,7 +106,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 90109,
+      "latencyMs": 74172,
       "tokens": {
         "prompt": 7039,
         "completion": 316,
@@ -139,7 +141,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -153,11 +156,11 @@
         }
       ],
       "judgement": {
-        "rationale": "The answer correctly states the port and protocol used for uplink to Kestrel Cloud, which is TCP port 8883 using MQTT over TLS 1.3. This information is directly stated in the sources.",
+        "rationale": "The answer correctly states the port and protocol used for uplink to Kestrel Cloud, which is TCP port 8883 using MQTT over TLS 1.3. This is directly supported by the sources.",
         "faithfulness": 1,
         "correctness": 1
       },
-      "latencyMs": 73182,
+      "latencyMs": 53241,
       "tokens": {
         "prompt": 4687,
         "completion": 309,
@@ -183,22 +186,21 @@
           "mrrAt10": 1
         }
       },
-      "answer": "The documents do not state the time period before the switch to cellular.",
-      "abstained": true,
-      "confidence": 0,
+      "answer": "The KG-400 switches to cellular after the Ethernet uplink has been down for 15 seconds [C1].",
+      "abstained": false,
+      "confidence": 0.99,
       "contextRecall": 1,
       "citationAudit": {
         "emitted": 1,
-        "valid": 0,
-        "issues": [
-          "The quote for C1 (\"The gateway switches to cellular after the Ethernet uplink has been down for 15 seconds.\") does not appear word for word in that source."
-        ],
-        "repaired": true,
-        "withheld": false
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
-        "total": 0,
-        "verified": 0
+        "total": 1,
+        "verified": 1
       },
       "toolCalls": [
         {
@@ -207,11 +209,16 @@
           "ok": true
         }
       ],
-      "latencyMs": 71922,
+      "judgement": {
+        "rationale": "The answer correctly states the time duration for the Ethernet uplink to be down before the KG-400 switches to cellular. This information is directly stated in the sources.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 55251,
       "tokens": {
-        "prompt": 6090,
-        "completion": 371,
-        "total": 6461
+        "prompt": 4730,
+        "completion": 317,
+        "total": 5047
       }
     },
     {
@@ -242,7 +249,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -270,7 +278,7 @@
         "faithfulness": 1,
         "correctness": 1
       },
-      "latencyMs": 116482,
+      "latencyMs": 110814,
       "tokens": {
         "prompt": 7404,
         "completion": 474,
@@ -296,9 +304,9 @@
           "mrrAt10": 1
         }
       },
-      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
-      "abstained": true,
-      "confidence": 0,
+      "answer": "The Business plan commits to 99.9% monthly uptime [C1].",
+      "abstained": false,
+      "confidence": 0.99,
       "contextRecall": 1,
       "citationAudit": {
         "emitted": 0,
@@ -307,11 +315,12 @@
           "The answer has no inline citations such as [C1]."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": false,
+        "uncited": true
       },
       "finalCitations": {
-        "total": 0,
-        "verified": 0
+        "total": 1,
+        "verified": 1
       },
       "toolCalls": [
         {
@@ -320,11 +329,16 @@
           "ok": true
         }
       ],
-      "latencyMs": 66810,
+      "judgement": {
+        "rationale": "The answer correctly states the 99.9% monthly uptime commitment for the Business plan as stated in the sources.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 45064,
       "tokens": {
-        "prompt": 5224,
-        "completion": 345,
-        "total": 5569
+        "prompt": 4101,
+        "completion": 263,
+        "total": 4364
       }
     },
     {
@@ -355,7 +369,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -378,7 +393,7 @@
         "faithfulness": 1,
         "correctness": 1
       },
-      "latencyMs": 117763,
+      "latencyMs": 102734,
       "tokens": {
         "prompt": 7634,
         "completion": 434,
@@ -413,7 +428,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -432,11 +448,11 @@
         }
       ],
       "judgement": {
-        "rationale": "The answer states that Enterprise S1 cover runs from 06:00 to 22:00 UTC on weekdays, which is within 30 minutes of the reference statement. However, the reference specifies 24 hours a day, which is not covered by the answer's time frame. The answer is therefore faithful to the sources but not entirely correct.",
+        "rationale": "The answer states that Enterprise S1 cover runs from 06:00 to 22:00 UTC on weekdays, which is within 30 minutes of the reference statement. However, the reference specifies 24 hours a day, which is not covered by the answer's time frame. The answer is partially correct but does not fully align with the reference.",
         "faithfulness": 0.5,
-        "correctness": 0
+        "correctness": 0.5
       },
-      "latencyMs": 89698,
+      "latencyMs": 79459,
       "tokens": {
         "prompt": 7999,
         "completion": 406,
@@ -462,9 +478,9 @@
           "mrrAt10": 0.5
         }
       },
-      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
-      "abstained": true,
-      "confidence": 0,
+      "answer": "The root cause of incident INC-2291 was that the rotation job was changed to request certificates from a new issuing authority, which returned the intermediate certificate in a separate field, which the job ignored. The job's validation step checked only the expiry date and the host name, not the complete chain [C1][C2].",
+      "abstained": false,
+      "confidence": 0.99,
       "contextRecall": 1,
       "citationAudit": {
         "emitted": 0,
@@ -473,11 +489,12 @@
           "The answer has no inline citations such as [C1]."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": false,
+        "uncited": true
       },
       "finalCitations": {
-        "total": 0,
-        "verified": 0
+        "total": 2,
+        "verified": 2
       },
       "toolCalls": [
         {
@@ -486,11 +503,16 @@
           "ok": true
         }
       ],
-      "latencyMs": 117248,
+      "judgement": {
+        "rationale": "The answer correctly identifies the root cause as the rotation job changing to use a new issuing authority that returned the intermediate certificate in a separate field, which the job ignored. However, the answer does not mention the browsers not being affected and the gateways failing, which are also part of the root cause as stated in the sources. The answer also does not mention the complete chain validation step, which is a secondary detail.",
+        "faithfulness": 0.5,
+        "correctness": 1
+      },
+      "latencyMs": 79973,
       "tokens": {
-        "prompt": 5475,
-        "completion": 682,
-        "total": 6157
+        "prompt": 4218,
+        "completion": 480,
+        "total": 4698
       }
     },
     {
@@ -523,7 +545,8 @@
           "The quote for C2 (\"Telemetry from 1,140 gateways was delayed. Gateways buffered locally and replayed their data after recovery. Permanent l\") does not appear word for word in that source."
         ],
         "repaired": true,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 0,
@@ -536,7 +559,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 84862,
+      "latencyMs": 94164,
       "tokens": {
         "prompt": 5775,
         "completion": 338,
@@ -571,7 +594,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -594,7 +618,7 @@
         "faithfulness": 1,
         "correctness": 1
       },
-      "latencyMs": 87978,
+      "latencyMs": 96842,
       "tokens": {
         "prompt": 7765,
         "completion": 550,
@@ -629,7 +653,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -658,11 +683,11 @@
         }
       ],
       "judgement": {
-        "rationale": "The answer directly states the maximum access time for employee data access, which is 8 hours. This is supported by the sources, specifically C1 which states 'Access is granted per support ticket for at most 8 hours and must be approved by a manager outside the requester's team.'",
+        "rationale": "The answer directly states the maximum access time for employee data access, which is 8 hours, as per the reference source.",
         "faithfulness": 1,
         "correctness": 1
       },
-      "latencyMs": 112151,
+      "latencyMs": 102103,
       "tokens": {
         "prompt": 9033,
         "completion": 511,
@@ -697,7 +722,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -711,11 +737,11 @@
         }
       ],
       "judgement": {
-        "rationale": "The answer correctly states the time frame for breach notification of account data breaches, which is within 48 hours as stated in the reference. However, the answer includes information about Class C data, which is not relevant to the question about account data breaches. This information is not supported by the sources and is not necessary for answering the question.",
+        "rationale": "The answer correctly states the time frame for breach notification of account data breaches, which is within 48 hours as stated in the reference. However, the answer includes information about Class C data, which is not relevant to the question asked about account data breaches. This information is not supported by the sources and is therefore not faithful.",
         "faithfulness": 0.5,
         "correctness": 1
       },
-      "latencyMs": 56215,
+      "latencyMs": 58936,
       "tokens": {
         "prompt": 3991,
         "completion": 412,
@@ -752,7 +778,8 @@
           "The quote for C5 (\"The following table shows the service credits for different uptime percentages.\") does not appear word for word in that source."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": true,
+        "uncited": false
       },
       "finalCitations": {
         "total": 0,
@@ -775,7 +802,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 145293,
+      "latencyMs": 159057,
       "tokens": {
         "prompt": 11445,
         "completion": 865,
@@ -801,22 +828,21 @@
           "mrrAt10": 0.41666666666666663
         }
       },
-      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
-      "abstained": true,
-      "confidence": 0,
+      "answer": "Based on the maximum ingest rate and buffer duration, a KG-200 with an empty buffer could have stored all its telemetry locally for the whole INC-2291 outage [C1][C2][C3][C4].",
+      "abstained": false,
+      "confidence": 0.95,
       "contextRecall": 1,
       "citationAudit": {
-        "emitted": 0,
-        "valid": 0,
-        "issues": [
-          "The answer has no inline citations such as [C1]."
-        ],
+        "emitted": 4,
+        "valid": 4,
+        "issues": [],
         "repaired": false,
-        "withheld": true
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
-        "total": 0,
-        "verified": 0
+        "total": 4,
+        "verified": 4
       },
       "toolCalls": [
         {
@@ -833,18 +859,18 @@
           "tool": "search_documents",
           "initiator": "model",
           "ok": true
-        },
-        {
-          "tool": "search_documents",
-          "initiator": "model",
-          "ok": true
         }
       ],
-      "latencyMs": 161610,
+      "judgement": {
+        "rationale": "The answer correctly states that a KG-200 with an empty buffer could have stored all its telemetry locally for the whole outage duration. However, it does not provide any direct support from the sources for this claim. The sources only mention the maximum buffer duration for a KG-200, not the total duration of the outage. Therefore, the main claim is supported but a secondary claim is not.",
+        "faithfulness": 0.5,
+        "correctness": 0
+      },
+      "latencyMs": 188670,
       "tokens": {
-        "prompt": 10517,
-        "completion": 775,
-        "total": 11292
+        "prompt": 10670,
+        "completion": 961,
+        "total": 11631
       }
     },
     {
@@ -877,7 +903,8 @@
           "The answer has no inline citations such as [C1]."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": true,
+        "uncited": true
       },
       "finalCitations": {
         "total": 0,
@@ -895,11 +922,11 @@
           "ok": true
         }
       ],
-      "latencyMs": 181164,
+      "latencyMs": 146792,
       "tokens": {
-        "prompt": 8367,
-        "completion": 779,
-        "total": 9146
+        "prompt": 8379,
+        "completion": 800,
+        "total": 9179
       }
     },
     {
@@ -921,9 +948,9 @@
           "mrrAt10": 0.75
         }
       },
-      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
-      "abstained": true,
-      "confidence": 0,
+      "answer": "If your workspace is in Singapore, your account data is stored in Frankfurt. Account data is backed up every hour and kept for 90 days, with backups staying in the same region as the original data (Frankfurt) [C1][C2].",
+      "abstained": false,
+      "confidence": 0.95,
       "contextRecall": 1,
       "citationAudit": {
         "emitted": 0,
@@ -932,11 +959,12 @@
           "The answer has no inline citations such as [C1]."
         ],
         "repaired": false,
-        "withheld": true
+        "withheld": false,
+        "uncited": true
       },
       "finalCitations": {
-        "total": 0,
-        "verified": 0
+        "total": 2,
+        "verified": 2
       },
       "toolCalls": [
         {
@@ -945,11 +973,16 @@
           "ok": true
         }
       ],
-      "latencyMs": 104430,
+      "judgement": {
+        "rationale": "The answer correctly states that account data is always stored in Frankfurt, regardless of the workspace's region. It also correctly states that account data is backed up every hour and kept for 90 days. However, the answer incorrectly mentions that backups stay in the same region as the original data, which is not supported by the sources. The sources state that backups stay in the same region as the original data, but they do not specify that backups are always in Frankfurt.",
+        "faithfulness": 0.5,
+        "correctness": 0.5
+      },
+      "latencyMs": 82343,
       "tokens": {
-        "prompt": 5318,
-        "completion": 792,
-        "total": 6110
+        "prompt": 4088,
+        "completion": 609,
+        "total": 4697
       }
     },
     {
@@ -967,7 +1000,8 @@
         "valid": 0,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 0,
@@ -995,7 +1029,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 81567,
+      "latencyMs": 83068,
       "tokens": {
         "prompt": 8435,
         "completion": 292,
@@ -1017,7 +1051,8 @@
         "valid": 0,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 0,
@@ -1035,7 +1070,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 73066,
+      "latencyMs": 73698,
       "tokens": {
         "prompt": 8478,
         "completion": 261,
@@ -1057,7 +1092,8 @@
         "valid": 1,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 1,
@@ -1080,7 +1116,7 @@
         "faithfulness": 0,
         "correctness": 0
       },
-      "latencyMs": 52041,
+      "latencyMs": 49634,
       "tokens": {
         "prompt": 4486,
         "completion": 328,
@@ -1102,7 +1138,8 @@
         "valid": 0,
         "issues": [],
         "repaired": false,
-        "withheld": false
+        "withheld": false,
+        "uncited": false
       },
       "finalCitations": {
         "total": 0,
@@ -1120,7 +1157,7 @@
           "ok": true
         }
       ],
-      "latencyMs": 64952,
+      "latencyMs": 65444,
       "tokens": {
         "prompt": 7852,
         "completion": 292,

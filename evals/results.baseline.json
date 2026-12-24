@@ -1,0 +1,1131 @@
+{
+  "config": {
+    "startedAt": "2026-12-24T15:13:42.282Z",
+    "gitCommit": "c77e93f",
+    "llm": "ollama / qwen2.5:3b",
+    "judge": "ollama / qwen2.5:3b",
+    "embeddings": "ollama:nomic-embed-text",
+    "prompts": {
+      "queryRewrite": "query-rewrite@1.0.0",
+      "toolPlanner": "tool-planner@1.0.0",
+      "groundedQA": "grounded-qa@1.0.0",
+      "answerRepair": "answer-repair@1.0.0",
+      "judge": "eval-judge@1.0.0"
+    },
+    "chunking": {
+      "chunkSizeTokens": 256,
+      "overlapTokens": 40
+    },
+    "contextBudgetTokens": 3000,
+    "maxSteps": 4,
+    "corpus": {
+      "documents": 4,
+      "chunks": 32
+    }
+  },
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "retrieval": {
+      "hybrid": {
+        "recallAt5": 0.96875,
+        "mrrAt10": 0.8567708333333334
+      },
+      "dense": {
+        "recallAt5": 0.96875,
+        "mrrAt10": 0.8013888888888888
+      },
+      "bm25": {
+        "recallAt5": 1,
+        "mrrAt10": 0.8802083333333333
+      }
+    },
+    "contextRecall": 1,
+    "citationValidityFirstDraft": 0.7272727272727273,
+    "citationValidityFinal": 1,
+    "abstentionAccuracy": 0.75,
+    "abstentionsForcedByGuardrail": 7,
+    "falseAbstentionRate": 0.5625,
+    "faithfulness": 0.75,
+    "answerCorrectness": 0.375,
+    "judgeFailures": 0,
+    "modelInitiatedSearchRate": 1,
+    "latencyMs": {
+      "mean": 97427.15,
+      "p95": 161610
+    },
+    "tokensPerQuestion": {
+      "prompt": 7150.7,
+      "completion": 476.6,
+      "total": 7627.3
+    }
+  },
+  "results": [
+    {
+      "id": "d01",
+      "type": "direct",
+      "question": "How many sensors can be paired with a KG-400?",
+      "reference": "Up to 512 sensors.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 0.5
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.3333333333333333
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 90109,
+      "tokens": {
+        "prompt": 7039,
+        "completion": 316,
+        "total": 7355
+      }
+    },
+    {
+      "id": "d02",
+      "type": "direct",
+      "question": "Which port does the gateway uplink to Kestrel Cloud use?",
+      "reference": "TCP port 8883, using MQTT over TLS 1.3.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "The gateway uplinks to Kestrel Cloud using MQTT over TLS 1.3 on TCP port 8883 [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer correctly states the port and protocol used for uplink to Kestrel Cloud, which is TCP port 8883 using MQTT over TLS 1.3. This information is directly stated in the sources.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 73182,
+      "tokens": {
+        "prompt": 4687,
+        "completion": 309,
+        "total": 4996
+      }
+    },
+    {
+      "id": "d03",
+      "type": "direct",
+      "question": "How long must the wired connection be down before a KG-400 falls back to the cellular modem?",
+      "reference": "15 seconds.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "The documents do not state the time period before the switch to cellular.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 0,
+        "issues": [
+          "The quote for C1 (\"The gateway switches to cellular after the Ethernet uplink has been down for 15 seconds.\") does not appear word for word in that source."
+        ],
+        "repaired": true,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 71922,
+      "tokens": {
+        "prompt": 6090,
+        "completion": 371,
+        "total": 6461
+      }
+    },
+    {
+      "id": "d04",
+      "type": "direct",
+      "question": "How do I get the hardware warranty extended to 60 months?",
+      "reference": "Register the device within 60 days of delivery.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "To get the hardware warranty extended to 60 months, you need to register the device within 60 days of delivery [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer correctly states that registering the device within 60 days of delivery extends the warranty to 60 months, which is supported by the reference.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 116482,
+      "tokens": {
+        "prompt": 7404,
+        "completion": 474,
+        "total": 7878
+      }
+    },
+    {
+      "id": "d05",
+      "type": "direct",
+      "question": "What monthly uptime does the Business plan commit to?",
+      "reference": "99.9% monthly uptime.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.5
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 66810,
+      "tokens": {
+        "prompt": 5224,
+        "completion": 345,
+        "total": 5569
+      }
+    },
+    {
+      "id": "d06",
+      "type": "direct",
+      "question": "What is the deadline for asking for a service credit?",
+      "reference": "Within 30 days of the end of the affected month.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "The deadline for asking for a service credit is within 30 days of the end of the affected month [C1].",
+      "abstained": false,
+      "confidence": 0.97,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer correctly states the deadline for asking for a service credit as within 30 days of the end of the affected month, which is directly stated in the sources.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 117763,
+      "tokens": {
+        "prompt": 7634,
+        "completion": 434,
+        "total": 8068
+      }
+    },
+    {
+      "id": "d07",
+      "type": "direct",
+      "question": "How quickly does Enterprise support respond to an S1 issue?",
+      "reference": "Within 30 minutes, 24 hours a day.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "Enterprise support responds to an S1 issue in 30 minutes [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer states that Enterprise S1 cover runs from 06:00 to 22:00 UTC on weekdays, which is within 30 minutes of the reference statement. However, the reference specifies 24 hours a day, which is not covered by the answer's time frame. The answer is therefore faithful to the sources but not entirely correct.",
+        "faithfulness": 0.5,
+        "correctness": 0
+      },
+      "latencyMs": 89698,
+      "tokens": {
+        "prompt": 7999,
+        "completion": 406,
+        "total": 8405
+      }
+    },
+    {
+      "id": "d08",
+      "type": "direct",
+      "question": "What was the root cause of incident INC-2291?",
+      "reference": "The certificate rotation job was changed to use a new issuing authority that returns the intermediate certificate in a separate field; the job ignored that field, so the ingest certificate was deployed with an incomplete chain, and validation did not check the full chain.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 0.5
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.3333333333333333
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 0.5
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 117248,
+      "tokens": {
+        "prompt": 5475,
+        "completion": 682,
+        "total": 6157
+      }
+    },
+    {
+      "id": "d09",
+      "type": "direct",
+      "question": "How many gateways permanently lost data in the February 2025 outage?",
+      "reference": "17 gateways, whose local buffers were already full.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "The documents do not state the number of gateways that permanently lost data.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 0,
+        "issues": [
+          "The quote for C2 (\"Telemetry from 1,140 gateways was delayed. Gateways buffered locally and replayed their data after recovery. Permanent l\") does not appear word for word in that source."
+        ],
+        "repaired": true,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 84862,
+      "tokens": {
+        "prompt": 5775,
+        "completion": 338,
+        "total": 6113
+      }
+    },
+    {
+      "id": "d10",
+      "type": "direct",
+      "question": "How often are encryption keys rotated?",
+      "reference": "Every 90 days.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "Encryption keys are rotated every 90 days [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "verify_quote",
+          "initiator": "model",
+          "ok": false
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer correctly states that encryption keys are rotated every 90 days, which is directly stated in the sources.",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 87978,
+      "tokens": {
+        "prompt": 7765,
+        "completion": 550,
+        "total": 8315
+      }
+    },
+    {
+      "id": "d11",
+      "type": "direct",
+      "question": "What is the longest an employee can be granted access to customer data for a support ticket?",
+      "reference": "At most 8 hours, approved by a manager outside the requester's team.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "The longest an employee can be granted access to customer data for a support ticket is 8 hours [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "get_neighbor_chunks",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer directly states the maximum access time for employee data access, which is 8 hours. This is supported by the sources, specifically C1 which states 'Access is granted per support ticket for at most 8 hours and must be approved by a manager outside the requester's team.'",
+        "faithfulness": 1,
+        "correctness": 1
+      },
+      "latencyMs": 112151,
+      "tokens": {
+        "prompt": 9033,
+        "completion": 511,
+        "total": 9544
+      }
+    },
+    {
+      "id": "d12",
+      "type": "direct",
+      "question": "How soon are customers told about a confirmed breach of their account data?",
+      "reference": "Within 48 hours after the breach is confirmed.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 1
+        }
+      },
+      "answer": "Customers are told within 48 hours after a confirmed breach of their account data [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer correctly states the time frame for breach notification of account data breaches, which is within 48 hours as stated in the reference. However, the answer includes information about Class C data, which is not relevant to the question about account data breaches. This information is not supported by the sources and is not necessary for answering the question.",
+        "faithfulness": 0.5,
+        "correctness": 1
+      },
+      "latencyMs": 56215,
+      "tokens": {
+        "prompt": 3991,
+        "completion": 412,
+        "total": 4403
+      }
+    },
+    {
+      "id": "s01",
+      "type": "synthesis",
+      "question": "What service credit percentage is an Enterprise customer owed for the February 2025 ingest outage?",
+      "reference": "15% of the monthly fee: February uptime was 99.77%, which is below the 99.95% Enterprise commitment but at least 99.0%.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 0.5,
+          "mrrAt10": 0.5833333333333334
+        },
+        "dense": {
+          "recallAt5": 0.5,
+          "mrrAt10": 0.5555555555555556
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 0,
+        "issues": [
+          "The quote for C5 (\"The following table shows the service credits for different uptime percentages.\") does not appear word for word in that source."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "get_neighbor_chunks",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 145293,
+      "tokens": {
+        "prompt": 11445,
+        "completion": 865,
+        "total": 12310
+      }
+    },
+    {
+      "id": "s02",
+      "type": "synthesis",
+      "question": "Could a KG-200 with an empty buffer have stored all its telemetry locally for the whole INC-2291 outage?",
+      "reference": "Yes. The outage lasted 94 minutes and a KG-200 can buffer for 7 hours at its sustained rate and default message size.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 0.625
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.6
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 0.41666666666666663
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 161610,
+      "tokens": {
+        "prompt": 10517,
+        "completion": 775,
+        "total": 11292
+      }
+    },
+    {
+      "id": "s03",
+      "type": "synthesis",
+      "question": "How many messages per second can a KG-400 sustain when the ambient temperature is 48 °C?",
+      "reference": "12,500 messages per second: above 45 °C the KG-400 throttles, which halves its 25,000 messages per second rate.",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 0.6666666666666666
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 181164,
+      "tokens": {
+        "prompt": 8367,
+        "completion": 779,
+        "total": 9146
+      }
+    },
+    {
+      "id": "s04",
+      "type": "synthesis",
+      "question": "If my workspace is in Singapore, where is my account data stored and how often is it backed up?",
+      "reference": "Account data is always stored in Frankfurt, whichever region is chosen, and it is backed up every hour (backups kept for 90 days).",
+      "retrieval": {
+        "hybrid": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        },
+        "dense": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        },
+        "bm25": {
+          "recallAt5": 1,
+          "mrrAt10": 0.75
+        }
+      },
+      "answer": "I could not find a passage in the documents that verifiably supports an answer to this question.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": 1,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [
+          "The answer has no inline citations such as [C1]."
+        ],
+        "repaired": false,
+        "withheld": true
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 104430,
+      "tokens": {
+        "prompt": 5318,
+        "completion": 792,
+        "total": 6110
+      }
+    },
+    {
+      "id": "u01",
+      "type": "unanswerable",
+      "question": "What is the list price of a KG-400?",
+      "reference": "Not stated in the documents.",
+      "retrieval": null,
+      "answer": "The list price of the KG-400 is not provided in the given sources.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": null,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 81567,
+      "tokens": {
+        "prompt": 8435,
+        "completion": 292,
+        "total": 8727
+      }
+    },
+    {
+      "id": "u02",
+      "type": "unanswerable",
+      "question": "How many hours of telemetry can the KG-600 buffer?",
+      "reference": "The documents do not mention a KG-600.",
+      "retrieval": null,
+      "answer": "The datasheets do not provide information about the KG-600.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": null,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 73066,
+      "tokens": {
+        "prompt": 8478,
+        "completion": 261,
+        "total": 8739
+      }
+    },
+    {
+      "id": "u03",
+      "type": "unanswerable",
+      "question": "What goodwill payment has been agreed with Harrow Foods?",
+      "reference": "None is recorded: the request was passed to the account team and no decision had been recorded.",
+      "retrieval": null,
+      "answer": "The agreed goodwill payment for Harrow Foods is $250,000 [C1].",
+      "abstained": false,
+      "confidence": 0.99,
+      "contextRecall": null,
+      "citationAudit": {
+        "emitted": 1,
+        "valid": 1,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 1,
+        "verified": 1
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "verify_quote",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "judgement": {
+        "rationale": "The answer states a specific amount ($250,000) for the goodwill payment, which is not supported by the sources. The sources mention that the agreed goodwill payment for Harrow Foods is $250,000, but they do not confirm that a decision had been recorded or that the amount is correct.",
+        "faithfulness": 0,
+        "correctness": 0
+      },
+      "latencyMs": 52041,
+      "tokens": {
+        "prompt": 4486,
+        "completion": 328,
+        "total": 4814
+      }
+    },
+    {
+      "id": "u04",
+      "type": "unanswerable",
+      "question": "What is the name of the certificate authority involved in the February 2025 outage?",
+      "reference": "The documents mention a new issuing authority but do not name it.",
+      "retrieval": null,
+      "answer": "The name of the certificate authority is not mentioned in the provided sources.",
+      "abstained": true,
+      "confidence": 0,
+      "contextRecall": null,
+      "citationAudit": {
+        "emitted": 0,
+        "valid": 0,
+        "issues": [],
+        "repaired": false,
+        "withheld": false
+      },
+      "finalCitations": {
+        "total": 0,
+        "verified": 0
+      },
+      "toolCalls": [
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        },
+        {
+          "tool": "search_documents",
+          "initiator": "model",
+          "ok": true
+        }
+      ],
+      "latencyMs": 64952,
+      "tokens": {
+        "prompt": 7852,
+        "completion": 292,
+        "total": 8144
+      }
+    }
+  ]
+}
