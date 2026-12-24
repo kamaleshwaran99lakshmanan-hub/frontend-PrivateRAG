@@ -1,198 +1,59 @@
-# SecureRAG Frontend — Architecture Plan
+# Architecture
 
-This document defines the **static, responsive** frontend architecture for the Private RAG (SecureRAG) system. No complex state management or backend API logic is included yet.
+The [README](../README.md) covers the design decisions. This page is a map of the code.
 
----
-
-## 1. User Journey Summary
-
-| Step | Screen | Purpose |
-|------|--------|---------|
-| 1 | **Login** | Email + Password; “Log In”; “Forgot Password?”. Centered card with SecureRAG logo. |
-| 2 | **Empty Dashboard** | First-time or no-docs state: welcome message + “Upload Document” CTA, or drag-and-drop zone (“Drag & Drop your SEBI Circular or Legal PDF here” / “or click to browse files”) + “Upload Document” button. |
-| 3 | **Populated Dashboard** | “Recent Documents” list: document icon, name, upload date, “Processed” status pill, search/view (🔍), “Analyze”. “+ Upload New Document” primary action. |
-| 4 | **Regulatory Insight Engine** | Split screen: **Left** — PDF viewer (title, kebab menu, zoom ±, page thumbnails); **Right** — “AI Regulatory Assistant” (user/assistant chat bubbles, citation pills, “Type your question…” input + send). |
-
-Flow: **Login → Dashboard (empty or populated) → [Analyze] → Regulatory Insight Engine**.
-
----
-
-## 2. Page & Routing Structure (react-router-dom)
-
-- **`/login`** — Login page (no app navbar; standalone card).
-- **`/dashboard`** — Dashboard page. Renders either:
-  - **Empty state**: welcome + upload CTA **or** drag-and-drop zone (both are “empty dashboard” variants).
-  - **Populated state**: “Recent Documents” + list + “+ Upload New Document”.
-- **`/document/:documentId`** (or **`/insight/:documentId`**) — Regulatory Insight Engine: split layout with document viewer + chat.
-
-Suggested route config:
-
-- Use a **layout route** for authenticated shell (navbar + outlet) on `/dashboard` and `/document/:documentId`.
-- Keep `/login` outside that layout (no navbar).
-- Optional: redirect `/` to `/dashboard` or `/login` (static only; no real auth yet).
-
-**Route summary**
-
-| Route | Page component | Layout |
-|-------|----------------|--------|
-| `/login` | `LoginPage` | None (full-page card) |
-| `/dashboard` | `DashboardPage` | `AppLayout` (navbar + outlet) |
-| `/document/:documentId` | `InsightEnginePage` | `AppLayout` (navbar + outlet) |
-
----
-
-## 3. Component Tree & Reusable UI Elements
-
-### 3.1 Layout & Shell
-
-- **`AppLayout`** — Wraps authenticated pages; renders `Navbar` + `main` with `<Outlet />` for child routes.
-- **`Navbar`** — Top bar: left = logo + “SecureRAG”; right = “User Profile” (link/button). Shared by Dashboard and Insight Engine.
-
-### 3.2 Authentication (Login)
-
-- **`LoginPage`** — Full-page container; centers `AuthCard`.
-- **`AuthCard`** — White, rounded, shadowed card. Reusable for Login (and later Forgot Password / Register if needed).
-- **`Logo`** — Shield icon + “SecureRAG” text. Used in `AuthCard` and `Navbar`.
-- **`FormField`** / **`Input`** — Label/placeholder, border, padding. Used for Email and Password.
-- **`Button`** — Variants: primary (e.g. “Log In”), secondary. Optional icon slot.
-- **`TextLink`** — “Forgot Password?” style (small, muted).
-
-### 3.3 Dashboard
-
-- **`DashboardPage`** — Chooses empty vs populated view (e.g. via a simple prop or static flag for now).
-- **Empty state**
-  - **`EmptyDashboardView`** — Wrapper for empty UX.
-  - **`WelcomeBlock`** — “Welcome to SecureRAG!”, “Start by uploading your first document.”, optional “No documents processed yet.”
-  - **`UploadDropzone`** — Dashed border, cloud-upload icon, “Drag & Drop your SEBI Circular or Legal PDF here”, “or click to browse files”. Handles drag/drop + click-to-browse (markup only; no real upload logic).
-  - **`Button`** — “Upload Document” (with optional upload icon).
-- **Populated state**
-  - **`DocumentDashboardView`** — Section title + “+ Upload New Document” + list.
-  - **`DocumentList`** — Container for document rows.
-  - **`DocumentListItem`** — Row: document icon, name, upload date, status pill, actions.
-  - **`StatusPill`** — Green “✔ Processed” (or other statuses later).
-  - **`IconButton`** — Search (🔍), “Analyze” (text + optional icon). Reusable elsewhere (e.g. kebab, send).
-
-### 3.4 Regulatory Insight Engine (Split Screen)
-
-- **`InsightEnginePage`** — Reads `documentId` from route; renders `SplitScreenLayout` with left and right panels.
-- **`SplitScreenLayout`** — Two-column responsive layout (e.g. 50/50 or 40/60); on small screens stacks or shows one panel at a time (structure only).
-- **Left: Document**
-  - **`DocumentViewerPanel`** — Title bar (document name + kebab menu), scrollable content area, zoom controls, thumbnail strip.
-  - **`DocumentViewerHeader`** — Document title + kebab `IconButton`.
-  - **`DocumentViewerContent`** — Placeholder or static content area (no real PDF yet).
-  - **`ZoomControls`** — “Zoom −” and “Zoom +” buttons.
-  - **`DocumentThumbnailStrip`** — Horizontal strip of page thumbnails; current page highlighted (e.g. “4”).
-- **Right: Chat**
-  - **`ChatAssistantPanel`** — Title “AI Regulatory Assistant” + `ChatHistory` + `ChatInput`.
-  - **`ChatHistory`** — Scrollable list of bubbles.
-  - **`UserChatBubble`** — Message on right, optional user avatar.
-  - **`AssistantChatBubble`** — Message on left, optional SecureRAG/assistant icon; optional `CitationPill` list below.
-  - **`CitationPill`** — Green pill, e.g. “Page 4, Para 2.1”, “Page 5, Table A” (links or buttons; no navigation logic yet).
-  - **`ChatInput`** — “Type your question…” with send `IconButton`.
-
-### 3.5 Shared / Primitives
-
-- **`Button`** — Primary, secondary, disabled; optional icon + text.
-- **`IconButton`** — Icon-only (kebab, send, search, user, etc.).
-- **`Input`** / **`FormField`** — Text/email/password; consistent border and padding.
-- **`Logo`** — Shield + “SecureRAG”.
-- **`StatusPill`** — Status label (e.g. Processed) with color variant.
-- **`TextLink`** — Muted, small link style.
-
----
-
-## 4. Proposed Directory Tree
+## Layout
 
 ```
-src/
-├── main.tsx
-├── App.tsx                    # Router setup + routes
-├── index.css
-├── vite-env.d.ts
-│
-├── routes/
-│   ├── LoginPage.tsx
-│   ├── DashboardPage.tsx
-│   └── InsightEnginePage.tsx
-│
-├── layouts/
-│   └── AppLayout.tsx           # Navbar + Outlet
-│
-├── components/
-│   ├── ui/                     # Primitives
-│   │   ├── Button.tsx
-│   │   ├── IconButton.tsx
-│   │   ├── Input.tsx
-│   │   ├── TextLink.tsx
-│   │   └── StatusPill.tsx
-│   │
-│   ├── layout/
-│   │   ├── Navbar.tsx
-│   │   └── Logo.tsx
-│   │
-│   ├── auth/
-│   │   └── AuthCard.tsx
-│   │
-│   ├── dashboard/
-│   │   ├── EmptyDashboardView.tsx
-│   │   ├── WelcomeBlock.tsx
-│   │   ├── UploadDropzone.tsx
-│   │   ├── DocumentDashboardView.tsx
-│   │   ├── DocumentList.tsx
-│   │   └── DocumentListItem.tsx
-│   │
-│   └── insight-engine/
-│       ├── SplitScreenLayout.tsx
-│       ├── DocumentViewerPanel.tsx
-│       ├── DocumentViewerHeader.tsx
-│       ├── DocumentViewerContent.tsx
-│       ├── ZoomControls.tsx
-│       ├── DocumentThumbnailStrip.tsx
-│       ├── ChatAssistantPanel.tsx
-│       ├── ChatHistory.tsx
-│       ├── UserChatBubble.tsx
-│       ├── AssistantChatBubble.tsx
-│       ├── CitationPill.tsx
-│       └── ChatInput.tsx
-│
-└── assets/                     # Optional: logos, icons (or use inline SVG / icon lib)
-    └── (e.g. logo-shield.svg)
+api/                 Vercel functions: one-line re-exports of server/http/handlers.ts
+server/
+  config.ts          Environment variables → one validated, typed config
+  llm/               provider.ts (factory), openai.ts, ollama.ts, localEmbedder.ts,
+                     structured.ts (Zod-validated JSON with one retry), http.ts (timeouts, retries)
+  rag/               parser.ts → chunker.ts → ingest.ts → bm25.ts + retriever.ts → contextBuilder.ts
+                     quotes.ts (deterministic quote check)
+  prompts/           Versioned templates, each with a typed input and a Zod output schema
+  agent/             agent.ts (the loop), tools.ts (four tools), citations.ts (audit and guardrail)
+  store/             File, memory and Redis stores behind one interface
+  http/              handlers.ts (the API), nodeAdapter.ts, node.ts (self-hosting), rateLimit.ts
+shared/              Types and Zod schemas used by both sides
+src/                 React app. src/lib holds the API client and hooks
+evals/               corpus/, dataset.json, run.ts, metrics.ts, judge.ts, report.ts
+tests/               Vitest
 ```
 
-**Optional refinements**
+`handlers.ts` uses Web-standard `Request` and `Response`, so Vercel, the Vite dev server and the
+standalone Node server run the same code. Server imports end in `.js` because Vercel runs these
+files as native ES modules without bundling them.
 
-- **`components/ui/FormField.tsx`** — Wraps `Input` with label and error slot if you want a single form primitive.
-- **`hooks/`** — Empty for now; later for `useDocument`, `useChat`, etc.
-- **`types/`** — Optional `document.ts`, `chat.ts` for shared TypeScript types (e.g. `Document`, `ChatMessage`) used by components.
-- **`constants/`** — App name, route paths, etc.
+## API
 
----
+Every route except `/api/health` needs an `x-workspace-id` header containing a UUID.
 
-## 5. Technology Choices (Already in Place)
+| Route | Purpose |
+|---|---|
+| `GET /api/health` | Configured model, embeddings and storage. Never includes keys |
+| `POST /api/ingest` | Multipart `files`. Reports failures per file |
+| `GET /api/documents` | List of documents, or one with its text and chunk offsets with `?id=` |
+| `DELETE /api/documents?id=` | Delete a document |
+| `POST /api/chat` | `{ question, history?, docId? }` → answer, citations and trace |
 
-- **React 18** + **TypeScript** — Typed components and props.
-- **Vite** — Build and dev server.
-- **Tailwind CSS** — Utility-first styling for layout, spacing, colors, responsive breakpoints.
-- **react-router-dom** — To be added; used for `/login`, `/dashboard`, `/document/:documentId` and `AppLayout` with `Outlet`.
+Errors have the form `{ "error": { "code", "message" } }`.
 
----
+## Invariants
 
-## 6. Static Data & Responsiveness
+- **A chunk is an exact slice of its document**: `chunk.text === doc.text.slice(...chunk.charRange)`.
+  Highlighting, quote checks and compact storage all rely on this.
+- **Citation IDs are stable within a request.** The planner, the answer and the trace all mean the same
+  chunk by `C3`.
+- **Vectors are only compared within one embedding model.** The model's name is stored with each
+  document, and a mismatch returns `409 stale_index`.
+- **Model output is untrusted.** Tool arguments, structured answers and citations are all validated.
 
-- **No backend:** Pages use static or mock data (e.g. a fixed list of documents, a few chat messages) to build the layout and components.
-- **Responsive:** Use Tailwind breakpoints so that:
-  - **Dashboard:** List remains readable on small screens (stack or horizontal scroll as needed).
-  - **Insight Engine:** Split layout becomes stacked or tabbed on narrow viewports (e.g. document above chat, or vice versa).
+## Security model
 
----
-
-## 7. Summary
-
-| Area | Decisions |
-|------|-----------|
-| **Routes** | `/login`, `/dashboard`, `/document/:documentId`; `AppLayout` for dashboard + insight. |
-| **Reusable building blocks** | `Navbar`, `Logo`, `Button`, `IconButton`, `Input`, `TextLink`, `StatusPill`, `AuthCard`. |
-| **Feature components** | Dashboard: `UploadDropzone`, `DocumentList` / `DocumentListItem`; Insight: `SplitScreenLayout`, document viewer pieces, chat panel + bubbles + citations + input. |
-| **Directory** | `routes/`, `layouts/`, `components/{ui, layout, auth, dashboard, insight-engine}/`. |
-
-Once you approve this structure, the next step is to add `react-router-dom` and implement the static layout and components in React + TypeScript + Tailwind without state or API logic.
+- The browser creates a random workspace UUID, and it acts like an unlisted link: anyone who has it can
+  read that workspace. This separates visitors to a demo. It is not authentication.
+- The `/login` screen from the original design has no backend and is not linked.
+- Uploaded text is marked as data in every prompt and cannot forge source tags. Prompt injection is
+  reduced, not eliminated, which is why the dataset includes an injection case.

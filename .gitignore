@@ -25,3 +25,11 @@ dist-ssr
 
 # TypeScript
 *.tsbuildinfo
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+.data
+.vercel
+evals/results.partial.json
