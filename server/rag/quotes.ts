@@ -16,7 +16,9 @@ const MIN_QUOTE_LENGTH = 3
 
 /** Deterministic: does the quoted span literally occur in the source? No model involved. */
 export function quoteExists(quote: string, source: string): boolean {
-  const needle = normalizeQuote(quote).replace(/^["']|["']$/g, '').replace(/^\.\.\.|\.\.\.$/g, '').trim()
+  // Quotation marks, ellipses and closing punctuation belong to the quoting, not to the source:
+  // "down for 15 seconds." is a fair quote of "down for 15 seconds, and switches back".
+  const needle = normalizeQuote(quote).replace(/^["'.\s]+|["'.,;:\s]+$/g, '')
   if (needle.length < MIN_QUOTE_LENGTH) return false
   const haystack = normalizeQuote(source)
   const isWord = (char: string | undefined) => char !== undefined && /[\p{L}\p{N}]/u.test(char)

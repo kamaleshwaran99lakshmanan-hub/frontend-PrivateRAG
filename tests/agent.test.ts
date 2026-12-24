@@ -33,7 +33,7 @@ describe('runAgent', () => {
     expect(citations[0]).toMatchObject({ id: 'C1', section: 'Warranty', quoteVerified: true })
     expect(trace).toMatchObject({ steps: 1, stopReason: 'model_finished', usage: { totalTokens: 45 } })
     expect(trace.toolCalls).toMatchObject([{ tool: 'search_documents', initiator: 'model', ok: true }])
-    expect(trace.citationAudit).toEqual({ emitted: 1, valid: 1, issues: [], repaired: false, withheld: false })
+    expect(trace.citationAudit).toEqual({ emitted: 1, valid: 1, issues: [], repaired: false, withheld: false, uncited: false })
     expect(trace.chunks.find((c) => c.citationId === 'C1')).toMatchObject({ cited: true, inContext: true })
     // The planner sees the tool result as a reply to its own call.
     expect(llm.requests[1]!.messages.at(-1)).toMatchObject({ role: 'tool', toolCallId: 'call' })
@@ -67,6 +67,21 @@ describe('runAgent', () => {
     expect(citations[0]!.quoteVerified).toBe(true)
     expect(trace.citationAudit).toMatchObject({ emitted: 1, valid: 0, repaired: true })
     expect(llm.requests.at(-1)!.messages.at(-1)!.content).toContain('does not appear word for word')
+  })
+
+  it('adds a forgotten marker when the listed quote verifies, without another model call', async () => {
+    const llm = new ScriptedLlm([search('pump warranty'), DONE, reply({ answer: '24 months.' })])
+    const { answer, citations, trace } = await run(llm)
+    expect(answer).toBe('24 months [C1].')
+    expect(citations).toMatchObject([{ id: 'C1', quoteVerified: true }])
+    expect(trace.citationAudit).toMatchObject({ emitted: 0, uncited: true, withheld: false })
+  })
+
+  it('does not add a marker for a quote that is not in the source', async () => {
+    const invented = reply({ answer: '36 months.', citations: [{ id: 'C1', quote: '36 months' }] })
+    const { abstained, trace } = await run(new ScriptedLlm([search('pump warranty'), DONE, invented, invented]))
+    expect(abstained).toBe(true)
+    expect(trace.citationAudit).toMatchObject({ uncited: true, withheld: true })
   })
 
   it('keeps a draft with verified citations over a repair that has none', async () => {

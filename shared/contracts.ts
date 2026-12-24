@@ -127,6 +127,8 @@ export interface CitationAudit {
   repaired: boolean
   /** The model gave an answer, but the server withheld it because no citation could be verified. */
   withheld: boolean
+  /** The first draft had no inline markers at all, so `emitted` is 0 and says nothing about it. */
+  uncited: boolean
   /** Problems found on the first attempt. */
   issues: string[]
 }

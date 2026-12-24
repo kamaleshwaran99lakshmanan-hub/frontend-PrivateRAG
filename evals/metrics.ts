@@ -45,7 +45,7 @@ export interface CaseResult {
   confidence?: number
   /** Recall of labelled evidence in the context the model actually saw. */
   contextRecall?: number | null
-  citationAudit?: { emitted: number; valid: number; repaired: boolean; withheld: boolean; issues: string[] }
+  citationAudit?: { emitted: number; valid: number; repaired: boolean; withheld: boolean; uncited: boolean; issues: string[] }
   finalCitations?: { total: number; verified: number }
   toolCalls?: { tool: string; initiator: string; ok: boolean }[]
   judgement?: { faithfulness: number; correctness: number; rationale: string } | { error: string }
@@ -79,6 +79,8 @@ export function summarize(results: CaseResult[]) {
       sum(ran.map((r) => r.citationAudit!.valid)),
       sum(ran.map((r) => r.citationAudit!.emitted)),
     ),
+    // Drafts with no markers don't count towards validity, so report them or the ratio flatters the model.
+    firstDraftsWithoutCitations: ran.filter((r) => r.citationAudit!.uncited).length,
     citationValidityFinal: ratio(
       sum(ran.map((r) => r.finalCitations!.verified)),
       sum(ran.map((r) => r.finalCitations!.total)),

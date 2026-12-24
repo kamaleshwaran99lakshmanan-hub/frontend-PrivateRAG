@@ -28,6 +28,10 @@ describe('quoteExists', () => {
     ['5%.', 'part of a larger number'],
     ['', 'an empty quote'],
   ])('rejects %j (%s)', (quote) => expect(quoteExists(quote, source)).toBe(false))
+  it('accepts a quote that ends mid-sentence with a full stop', () => {
+    expect(quoteExists('Down for 15 seconds.', 'down for 15 seconds, and back')).toBe(true)
+    expect(quoteExists('Down for 15 seconds.', 'down for 150 seconds')).toBe(false)
+  })
   it('ignores table borders', () => {
     expect(quoteExists('S1 Production data is lost 4 hours', '| S1 | Production data is lost | 4 hours |')).toBe(true)
   })

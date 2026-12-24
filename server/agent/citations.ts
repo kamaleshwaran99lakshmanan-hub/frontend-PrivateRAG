@@ -66,6 +66,28 @@ export function checkCitations(
   return { emitted: inline, valid, issues, citations }
 }
 
+/**
+ * Small models often list a source with a correct quote but forget the `[C1]` marker.
+ * The evidence is there and checked, so add the markers instead of discarding the
+ * answer. Sources whose quote does not verify are never added.
+ */
+export function attachVerifiedCitations(
+  answer: GroundedAnswer,
+  registry: CitationRegistry,
+  contextIds: string[],
+): GroundedAnswer {
+  if (answer.abstained || inlineCitationIds(answer.answer).length > 0) return answer
+  const verified = answer.citations.flatMap(({ id, quote }) => {
+    const source = registry.resolve(id)
+    return source && contextIds.includes(source.citationId) && quoteExists(quote, source.chunk.text)
+      ? [source.citationId]
+      : []
+  })
+  if (verified.length === 0) return answer
+  const markers = [...new Set(verified)].map((id) => `[${id}]`).join('')
+  return { ...answer, answer: answer.answer.trim().replace(/([.!?]?)$/, ` ${markers}$1`) }
+}
+
 /** Removes markers for sources that don't exist, so the UI never shows a dead citation. */
 export function stripUnknownCitations(answer: string, knownIds: string[]): string {
   return normalizeInline(answer)

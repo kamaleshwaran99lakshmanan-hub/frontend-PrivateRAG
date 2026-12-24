@@ -30,6 +30,7 @@ export function renderReport(config: RunConfig, summary: Summary, retrievalOnly:
     rows.push(
       ['Evidence recall in final context', percent(summary.contextRecall), 'deterministic'],
       ['Citation validity, first draft', percent(summary.citationValidityFirstDraft), 'deterministic'],
+      ['First drafts missing inline citations', `${summary.firstDraftsWithoutCitations} of ${summary.cases}`, 'deterministic, not part of the ratio above'],
       ['Citation validity, after guardrail', percent(summary.citationValidityFinal), 'deterministic'],
       ['Abstention accuracy (unanswerable)', percent(summary.abstentionAccuracy), 'deterministic'],
       ['False abstentions (answerable)', percent(summary.falseAbstentionRate), 'deterministic, lower is better'],

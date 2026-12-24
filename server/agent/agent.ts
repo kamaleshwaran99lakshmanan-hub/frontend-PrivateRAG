@@ -11,7 +11,7 @@ import { GroundedAnswerSchema, type GroundedAnswer } from '../prompts/groundedQA
 import { QueryRewriteSchema } from '../prompts/queryRewrite.js'
 import { buildContext, type PackedContext } from '../rag/contextBuilder.js'
 import type { Chunk, StoredDocument } from '../rag/types.js'
-import { checkCitations, stripUnknownCitations } from './citations.js'
+import { attachVerifiedCitations, checkCitations, inlineCitationIds, stripUnknownCitations } from './citations.js'
 import { executeTool, TOOL_SPECS, ToolContext } from './tools.js'
 
 export interface AgentOptions {
@@ -210,14 +210,20 @@ class AgentRun {
       issues: check.issues,
       repaired: false,
       withheld: false,
+      uncited: !answer.abstained && inlineCitationIds(answer.answer).length === 0,
     }
+    // The audit above describes the raw draft. From here on, work with the completed one.
+    const complete = (draft: GroundedAnswer) =>
+      attachVerifiedCitations(draft, this.tools.registry, context.citationIds)
+    answer = complete(answer)
+    check = checkCitations(answer, this.tools.registry, context.citationIds)
 
     if (check.issues.length > 0) {
-      const repaired = await generate('answer_repair', PROMPT_VERSIONS.answerRepair, [
+      const repaired = complete(await generate('answer_repair', PROMPT_VERSIONS.answerRepair, [
         ...messages,
         { role: 'assistant', content: JSON.stringify(answer) },
         ...answerRepairPrompt.build({ issues: check.issues, allowedIds: context.citationIds }),
-      ])
+      ]))
       const recheck = checkCitations(repaired, this.tools.registry, context.citationIds)
       // Never trade verified citations for fewer complaints, unless the model now declines to answer.
       const keepsEvidence = repaired.abstained || recheck.valid.length >= check.valid.length
